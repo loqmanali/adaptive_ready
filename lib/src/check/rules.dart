@@ -132,3 +132,25 @@ const iosNotChecked = Rule(
   message: 'This could not be read, so it was not checked.',
   source: _tn3192,
 );
+
+// Dart. spec: AR-CHK-06
+
+const _largeScreens =
+    'https://docs.flutter.dev/ui/adaptive-responsive/large-screens';
+
+final dartOrientationLock = Rule(
+  id: 'dart.orientation-lock',
+  severity: Severity.warn,
+  message: 'Orientations are set and this file checks no screen size. A '
+      'condition held in another file cannot be seen.',
+  source: _largeScreens,
+  effective: _april2027,
+);
+
+/// spec: AR-CHK-08
+const dartNotChecked = Rule(
+  id: 'dart.not-checked',
+  severity: Severity.notChecked,
+  message: 'This could not be read, so it was not checked.',
+  source: _largeScreens,
+);

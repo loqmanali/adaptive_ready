@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'android_scan.dart';
+import 'dart_scan.dart';
 import 'finding.dart';
 import 'ios_scan.dart';
 
@@ -17,5 +18,8 @@ bool isFlutterProject(Directory project) {
 }
 
 /// Everything the scanners find in [project]. Only reads. spec: AR-CHK-01
-List<Finding> runCheck(Directory project) =>
-    [...scanAndroid(project), ...scanIos(project)];
+List<Finding> runCheck(Directory project) => [
+      ...scanAndroid(project),
+      ...scanIos(project),
+      ...scanDart(project),
+    ];

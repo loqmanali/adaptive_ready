@@ -8,6 +8,9 @@ final _xmlComment = RegExp(r'<!--[\s\S]*?-->');
 /// Kotlin, Gradle and Dart: a string (matched first, so `//` inside it stays)
 /// or the start of a comment.
 final _code = RegExp(
+  // Dart raw strings, where a backslash escapes nothing.
+  r'(?<![\w$])r"[^"\n]*"|'
+  r"(?<![\w$])r'[^'\n]*'|"
   r'"""[\s\S]*?"""|'
   r"'''[\s\S]*?'''|"
   r'"(?:\\.|[^"\\\n])*"|'
