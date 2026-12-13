@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'android_scan.dart';
 import 'finding.dart';
 
 /// A `flutter:` section or an `sdk: flutter` dependency, comments excluded.
@@ -15,4 +16,4 @@ bool isFlutterProject(Directory project) {
 }
 
 /// Everything the scanners find in [project]. Only reads. spec: AR-CHK-01
-List<Finding> runCheck(Directory project) => [];
+List<Finding> runCheck(Directory project) => scanAndroid(project);
