@@ -11,13 +11,40 @@ const _requiredChanges = [
   'smallestScreenSize',
   'screenLayout',
 ];
-const _unrestricted = ['unspecified', 'fullSensor', 'user'];
+const _unrestricted = [
+  'unspecified',
+  'fullSensor',
+  'user',
+  'fullUser',
+  'sensor',
+  'behind',
+];
 const _optOut = 'android.window.PROPERTY_COMPAT_ALLOW_RESTRICTED_RESIZABILITY';
 
 // Not `flutter.targetSdkVersion`, which is a value rather than a setting.
 final _targetSdk = RegExp(
-  r'(?<!\w|flutter\.)targetSdk(?:Version)?(?:[ \t]*[=(]|[ \t]+)[ \t]*([^\n]*)',
+  r'(?<!\w|flutter\.|lint\.|testOptions\.)targetSdk(?:Version)?(?:[ \t]*[=(]|[ \t]+)[ \t]*([^\n]*)',
 );
+
+/// Blocks whose `targetSdk` is not the app's.
+final _otherBlock = RegExp(r'\b(?:lint|lintOptions|testOptions)\s*\{');
+
+/// [gradle] with those blocks blanked, line numbers kept.
+// ponytail: counts braces without reading strings; an unbalanced brace in a
+// string there skews the block.
+String _withoutOtherBlocks(String gradle) {
+  var text = gradle;
+  for (final match in _otherBlock.allMatches(gradle)) {
+    var end = match.end;
+    for (var depth = 1; end < text.length && depth > 0; end++) {
+      if (text[end] == '{') depth++;
+      if (text[end] == '}') depth--;
+    }
+    text = text.replaceRange(match.start, end,
+        text.substring(match.start, end).replaceAll(RegExp(r'[^\n]'), ' '));
+  }
+  return text;
+}
 
 const _tags = r'<(activity|activity-alias|application|meta-data|property)'
     r'(?![\w.-])';
@@ -71,7 +98,7 @@ List<Finding> _scanGradle(Directory project, Map<String, String> environment) {
   if (source == null) {
     return [Finding(androidNotChecked, file: path, detail: 'No build file.')];
   }
-  final gradle = stripComments(source, xml: false);
+  final gradle = _withoutOtherBlocks(stripComments(source, xml: false));
   final findings = <Finding>[];
   // With several declarations (flavors), the lowest one decides.
   ({int level, int line})? lowest;

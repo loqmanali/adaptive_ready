@@ -119,6 +119,27 @@ void main() {
       expect(_ids(_project(gradle: 'android {}\n')), ['android.not-checked']);
     });
 
+    test('a targetSdk of lint or testOptions does not count', () {
+      const gradle = '''
+android {
+    lint { targetSdk = 30 }
+    testOptions {
+        unitTests { isIncludeAndroidResources = true }
+        targetSdk = 31
+    }
+    lintOptions { targetSdkVersion 32 }
+    lint.targetSdk = 33
+    testOptions.targetSdk = 34
+    defaultConfig { targetSdk = 37 }
+}
+''';
+      expect(_ids(_project(gradle: gradle)), isEmpty);
+      expect(
+        _ids(_project(gradle: 'android { lint { targetSdk = 37 } }\n')),
+        ['android.not-checked'],
+      );
+    });
+
     test('a commented-out targetSdk is ignored', () {
       const gradle = '''
 /* outer /* inner */ targetSdk = 30 */
@@ -141,7 +162,14 @@ android { defaultConfig { targetSdk = 37 } } /* targetSdk = 32 */
     });
 
     test('unrestricted orientations are quiet', () {
-      for (final value in ['unspecified', 'fullSensor', 'user']) {
+      for (final value in [
+        'unspecified',
+        'fullSensor',
+        'user',
+        'fullUser',
+        'sensor',
+        'behind',
+      ]) {
         final manifest =
             _manifest(activity: 'android:screenOrientation="$value"');
         expect(_ids(_project(manifest: manifest)), isEmpty, reason: value);
