@@ -10,7 +10,6 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
-dev_dependencies:
+  # lib/testing.dart is used from a project's tests.
   flutter_test:
     sdk: flutter
