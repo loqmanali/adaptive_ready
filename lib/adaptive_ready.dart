@@ -4,4 +4,5 @@ library;
 
 export 'src/layout/content_width.dart';
 export 'src/layout/side_rail.dart';
+export 'src/layout/two_pane.dart';
 export 'src/layout/window_class.dart';
