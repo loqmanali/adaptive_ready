@@ -1,0 +1,16 @@
+name: adaptive_ready
+description: Reports what stands between a Flutter project and the large-screen and foldable rules.
+version: 0.1.0
+repository: https://github.com/loqmanali/adaptive_ready
+
+environment:
+  sdk: ^3.5.0
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
