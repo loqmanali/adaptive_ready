@@ -91,8 +91,8 @@ final iosNoSceneManifest = Rule(
 final iosNoLaunchScreen = Rule(
   id: 'ios.no-launch-screen',
   severity: Severity.fail,
-  message: 'No launch screen: the App Store rejects an app built with the '
-      '27 SDK without one.',
+  message: 'No launch screen. Apps built with the 27 SDK without one are '
+      'already rejected.',
   source:
       'https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes',
   effective: _april2027,

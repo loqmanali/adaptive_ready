@@ -67,6 +67,13 @@ void main() {
   test('no launch screen, and each of the four keys is one', () {
     expect(_ids(_project(entries: [_scene, _orientations(_four)])),
         ['ios.no-launch-screen']);
+    expect(
+      scanIos(_project(entries: [_scene, _orientations(_four)]))
+          .single
+          .rule
+          .message,
+      contains('already rejected'),
+    );
     for (final key in [
       'UILaunchStoryboardName',
       'UILaunchStoryboards',
