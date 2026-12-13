@@ -41,12 +41,17 @@ class AdaptiveSideRail extends StatelessWidget {
                 minWidth: constraints.minWidth,
                 minHeight: constraints.minHeight,
               ),
-              // The rail already covers the start safe area.
-              child: MediaQuery.removePadding(
-                context: context,
-                removeLeft: large && !rtl,
-                removeRight: large && rtl,
-                child: child,
+              // A route in the child blocks the semantics of all painted
+              // before it. The container stops that here, short of the rail.
+              child: Semantics(
+                container: true,
+                // The rail already covers the start safe area.
+                child: MediaQuery.removePadding(
+                  context: context,
+                  removeLeft: large && !rtl,
+                  removeRight: large && rtl,
+                  child: child,
+                ),
               ),
             ),
           ),

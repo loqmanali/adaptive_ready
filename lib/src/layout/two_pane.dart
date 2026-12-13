@@ -120,11 +120,16 @@ class _Pane extends StatelessWidget {
             enabled: !hidden,
             child: ExcludeFocus(
               excluding: hidden,
-              child: MediaQuery.removePadding(
-                context: context,
-                removeLeft: rtl ? dropEnd : dropStart,
-                removeRight: rtl ? dropStart : dropEnd,
-                child: child,
+              // Keeps a route in this pane from blocking the semantics of
+              // the other pane and of what is outside.
+              child: Semantics(
+                container: true,
+                child: MediaQuery.removePadding(
+                  context: context,
+                  removeLeft: rtl ? dropEnd : dropStart,
+                  removeRight: rtl ? dropStart : dropEnd,
+                  child: child,
+                ),
               ),
             ),
           ),
