@@ -9,4 +9,4 @@ Exit code: 0 nothing failing, 1 a failing rule is in force (with `--strict`,
 also one that is not yet), 2 nothing was checked (not a Flutter project, or bad
 arguments).
 
-Only the Android checks are in so far; iOS and Dart are not checked yet.
+The Android and iOS checks are in so far; Dart is not checked yet.

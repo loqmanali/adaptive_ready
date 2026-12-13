@@ -1,6 +1,8 @@
 /// Text helpers shared by the scanners.
 library;
 
+import 'dart:io';
+
 final _xmlComment = RegExp(r'<!--[\s\S]*?-->');
 
 /// Kotlin, Gradle and Dart: a string (matched first, so `//` inside it stays)
@@ -38,3 +40,12 @@ String stripComments(String text, {required bool xml}) {
 /// The 1-based line holding [offset].
 int lineOf(String text, int offset) =>
     '\n'.allMatches(text.substring(0, offset)).length + 1;
+
+/// Null when the file is missing or cannot be read as text. spec: AR-CHK-08
+String? readOrNull(String path) {
+  try {
+    return File(path).readAsStringSync();
+  } on FileSystemException {
+    return null;
+  }
+}

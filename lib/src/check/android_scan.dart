@@ -80,21 +80,12 @@ List<Finding> scanAndroid(
   ];
 }
 
-/// Null when the file is missing or cannot be read. spec: AR-CHK-08
-String? _read(String path) {
-  try {
-    return File(path).readAsStringSync();
-  } on FileSystemException {
-    return null;
-  }
-}
-
 List<Finding> _scanGradle(Directory project, Map<String, String> environment) {
   var path = 'android/app/build.gradle.kts';
   if (!File('${project.path}/$path').existsSync()) {
     path = 'android/app/build.gradle';
   }
-  final source = _read('${project.path}/$path');
+  final source = readOrNull('${project.path}/$path');
   if (source == null) {
     return [Finding(androidNotChecked, file: path, detail: 'No build file.')];
   }
@@ -138,15 +129,17 @@ List<Finding> _scanGradle(Directory project, Map<String, String> environment) {
 }
 
 int? _flutterTargetSdk(Directory project, Map<String, String> environment) {
-  final properties = _read('${project.path}/android/local.properties') ?? '';
+  final properties =
+      readOrNull('${project.path}/android/local.properties') ?? '';
   final sdk = RegExp(r'^[ \t]*flutter\.sdk[ \t]*=(.*)$', multiLine: true)
           .firstMatch(properties)?[1]
           ?.trim()
           .replaceAllMapped(RegExp(r'\\(.)'), (m) => m[1]!) ??
       environment['FLUTTER_ROOT'];
   if (sdk == null) return null;
-  final extension = _read('$sdk/packages/flutter_tools/gradle/src/main/kotlin/'
-      'FlutterExtension.kt');
+  final extension =
+      readOrNull('$sdk/packages/flutter_tools/gradle/src/main/kotlin/'
+          'FlutterExtension.kt');
   if (extension == null) return null;
   final match = RegExp(r'\bval targetSdkVersion(?:\s*:\s*Int)?\s*=\s*(\d+)')
       .firstMatch(extension);
@@ -174,7 +167,7 @@ List<Finding> _scanManifest(Directory project) {
   Finding notChecked(String detail) =>
       Finding(androidNotChecked, file: _manifestPath, detail: detail);
 
-  final source = _read('${project.path}/$_manifestPath');
+  final source = readOrNull('${project.path}/$_manifestPath');
   if (source == null) return [notChecked('No manifest.')];
   final xml = stripComments(source, xml: true);
   final matches = _element.allMatches(xml).toList();
